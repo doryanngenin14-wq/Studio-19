@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css"> <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
 
@@ -148,7 +148,7 @@
                 </p>
             </div>
 
-            <form id="contact-form" data-aos="fade-up" data-aos-delay="400" class="space-y-6">
+            <form id="contact-form" data-aos="fade-up" data-aos-delay="400" class="space-y-6" action="https://formspree.io/f/mojbjlpd" method="POST">
                 <div class="grid md:grid-cols-2 gap-6">
                     <input type="text" name="user_name" placeholder="Votre nom" required 
                         class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 outline-none focus:border-blue-500 transition-all text-white placeholder-slate-500">
@@ -161,7 +161,6 @@
                 <button type="submit" id="submit-btn" class="w-full bg-blue-600 text-white font-bold py-5 rounded-2xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-900/20 uppercase tracking-widest text-sm">
                     Envoyer le message
                 </button>
-                <p id="status-msg" class="text-center text-sm font-medium mt-4"></p>
             </form>
             
             <div class="mt-20 pt-10 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-6 uppercase font-bold tracking-widest">
@@ -179,35 +178,6 @@
             duration: 1000,
             once: false,
             easing: 'ease-in-out-cubic',
-        });
-
-        (function() {
-            emailjs.init("-pjj-QOK98ok26otu");
-        })();
-
-        const contactForm = document.getElementById('contact-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const statusMsg = document.getElementById('status-msg');
-
-        contactForm.addEventListener('submit', function(event) {
-            event.preventDefault();
-            submitBtn.innerText = "Envoi en cours...";
-            submitBtn.disabled = true;
-
-            emailjs.sendForm('service_2z297aa', 'template_ypq2k8v', this)
-                .then(function() {
-                    statusMsg.innerText = "Message envoyé avec succès ! ✨";
-                    statusMsg.style.color = "#4ade80";
-                    contactForm.reset();
-                    submitBtn.innerText = "Envoyer le message";
-                    submitBtn.disabled = false;
-                }, function(error) {
-                    statusMsg.innerText = "Erreur lors de l'envoi... Réessayez.";
-                    statusMsg.style.color = "#f87171";
-                    submitBtn.innerText = "Réessayer";
-                    submitBtn.disabled = false;
-                    console.log('FAILED...', error);
-                });
         });
 
         const btn = document.getElementById('menu-btn');
